@@ -1,8 +1,11 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
 #include <QTimer>
 #include <QUrl>
 #include <QWindow>
+
+#include "whispertranscriber.h"
 
 #ifdef Q_OS_MACOS
 #include "macoswindow.h"
@@ -12,6 +15,8 @@ int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
+    WhisperTranscriber whisperTranscriber;
+    engine.rootContext()->setContextProperty(QStringLiteral("whisperTranscriber"), &whisperTranscriber);
     const QUrl url(QStringLiteral("qrc:/AsterPlayer/qml/Main.qml"));
 
     QObject::connect(

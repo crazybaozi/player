@@ -23,7 +23,7 @@ void configureMacWindowForTransparentTitleBar(QWindow *window) {
     nativeWindow.styleMask |= NSWindowStyleMaskClosable;
     nativeWindow.styleMask |= NSWindowStyleMaskMiniaturizable;
     nativeWindow.styleMask |= NSWindowStyleMaskResizable;
-    nativeWindow.movableByWindowBackground = YES;
+    nativeWindow.movableByWindowBackground = NO;
     nativeWindow.titleVisibility = NSWindowTitleHidden;
     nativeWindow.titlebarAppearsTransparent = YES;
     nativeWindow.styleMask |= NSWindowStyleMaskFullSizeContentView;
